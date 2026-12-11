@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Payment - Gym Management</title>
+
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: #222;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* HEADER */
+
+        .header {
+            background: #111827;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+
+        .header h1 {
+            margin: 0;
+        }
+
+
+        /* CONTAINER */
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+
+        h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+
+        /* FORM */
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+
+        /* BUTTON */
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 13px;
+            background: #111827;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+
+        button:hover {
+            background: #374151;
+        }
+
+
+        /* BACK BUTTON */
+
+        .back-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+
+        .back {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            background: #e5e7eb;
+            color: #111827;
+            padding: 11px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+
+        .back:hover {
+            background: #d1d5db;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            .container {
+                margin: 20px 10px;
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="navbar">
+
+        <a href="/">
+            🏠 Dashboard
+        </a>
+
+        <a href="/members">
+            👥 Members
+        </a>
+
+        <a href="/add-member">
+            ➕ Add Member
+        </a>
+
+        <a href="/payments">
+            💰 Payments
+        </a>
+
+        <a href="/add-payment">
+            ➕ Add Payment
+        </a>
+
+        <a href="/renew-membership">
+            🔄 Renew
+        </a>
+
+        <a href="/logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            🏋️ Gym Management System
+        </h1>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="container">
+
+
+        <h2>
+            💰 Add Payment
+        </h2>
+
+
+        <p class="description">
+            Record a payment made by a gym member.
+        </p>
+
+
+        <!-- PAYMENT FORM -->
+
+        <form method="POST">
+
+
+            <!-- MEMBER -->
+
+            <label>
+                👤 Member
+            </label>
+
+
+            <select
+                name="member_id"
+                required
+            >
+
+                <option value="">
+                    Select Member
+                </option>
+
+
+                {% for member in members %}
+
+                <option value="{{ member[0] }}">
+
+                    {{ member[1] }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <!-- AMOUNT -->
+
+            <label>
+                💰 Amount (₹)
+            </label>
+
+
+            <input
+                type="number"
+                name="amount"
+                step="0.01"
+                min="0"
+                placeholder="Enter payment amount"
+                required
+            >
+
+
+            <!-- PAYMENT DATE -->
+
+            <label>
+                📅 Payment Date
+            </label>
+
+
+            <input
+                type="date"
+                name="payment_date"
+                id="payment_date"
+                required
+            >
+
+
+            <!-- PAYMENT TYPE -->
+
+            <label>
+                💳 Payment Type
+            </label>
+
+
+            <select
+                name="payment_type"
+                required
+            >
+
+                <option value="Membership">
+                    Membership
+                </option>
+
+                <option value="Renewal">
+                    Renewal
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <!-- SUBMIT -->
+
+            <button type="submit">
+
+                💰 Add Payment
+
+            </button>
+
+
+        </form>
+
+
+        <!-- BACK BUTTONS -->
+
+        <div class="back-buttons">
+
+            <a
+                class="back"
+                href="/payments"
+            >
+                ← Payment History
+            </a>
+
+
+            <a
+                class="back"
+                href="/"
+            >
+                🏠 Dashboard
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- SET TODAY'S DATE AUTOMATICALLY -->
+
+    <script>
+
+        document
+            .getElementById("payment_date")
+            .value = new Date()
+            .toISOString()
+            .split("T")[0];
+
+    </script>
+
+
+</body>
+
+</html>

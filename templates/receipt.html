@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Payment Receipt</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .receipt {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .amount {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button, a {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <h1>🏋️ Gym Management System</h1>
+
+    <h2 style="text-align:center;">PAYMENT RECEIPT</h2>
+
+    <div class="row">
+        <strong>Receipt No.</strong>
+        <span>{{ payment[0] }}</span>
+    </div>
+
+    <div class="row">
+        <strong>Member Name</strong>
+        <span>{{ payment[1] }}</span>
+    </div>
+
+    <div class="row">
+        <strong>Phone</strong>
+        <span>{{ payment[2] }}</span>
+    </div>
+
+    <div class="row">
+        <strong>Email</strong>
+        <span>{{ payment[3] }}</span>
+    </div>
+
+    <div class="row">
+        <strong>Payment Date</strong>
+        <span>{{ payment[4] }}</span>
+    </div>
+
+    <div class="row">
+        <strong>Payment Type</strong>
+        <span>{{ payment[5] }}</span>
+    </div>
+
+    <div class="row">
+        <strong>Amount Paid</strong>
+        <span class="amount">₹{{ payment[6] }}</span>
+    </div>
+
+    <p style="text-align:center; margin-top:25px;">
+        Thank you for your payment!
+    </p>
+
+    <div class="buttons">
+
+        <button onclick="window.print()">
+            🖨️ Print Receipt
+        </button>
+
+        <a href="/send-receipt/{{ payment[0] }}">
+            📧 Send Receipt by Email
+        </a>
+
+        <br>
+
+        <a href="/payments">
+            ← Payment History
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

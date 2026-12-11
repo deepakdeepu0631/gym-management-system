@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>All Members - Gym Management</title>
+
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: #222;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* CONTAINER */
+
+        .container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+
+        /* TOP ACTIONS */
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+
+        .member-count {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            font-weight: bold;
+        }
+
+
+        .add-btn {
+            background: #28a745;
+            color: white;
+            padding: 11px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+
+        .add-btn:hover {
+            opacity: 0.85;
+        }
+
+
+        /* SEARCH */
+
+        .search-box {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+
+        .search-box input {
+            width: 90%;
+            max-width: 550px;
+            padding: 13px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+
+        /* TABLE */
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+
+        th {
+            background: #222;
+            color: white;
+            padding: 13px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+        }
+
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+
+        /* STATUS */
+
+        .status-active {
+            color: green;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+
+        .status-expiring {
+            color: #d89b00;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+
+        .status-expired {
+            color: red;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+
+        /* DAYS */
+
+        .days-active {
+            color: green;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+
+        .days-expiring {
+            color: #d89b00;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+
+        .days-expired {
+            color: red;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+
+        /* ACTION BUTTONS */
+
+        .actions {
+            white-space: nowrap;
+        }
+
+
+        .edit-btn {
+            background: #007bff;
+            color: white;
+            padding: 7px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 5px;
+            display: inline-block;
+        }
+
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            padding: 7px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+
+        .edit-btn:hover,
+        .delete-btn:hover {
+            opacity: 0.8;
+        }
+
+
+        /* EMPTY */
+
+        .no-members {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: #666;
+        }
+
+
+        /* BACK BUTTON */
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: #333;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+
+        .back-btn:hover {
+            opacity: 0.85;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .container {
+                padding: 10px;
+                margin: 20px auto;
+            }
+
+
+            .top-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+
+            .member-count,
+            .add-btn {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="navbar">
+
+        <a href="/">
+            🏠 Dashboard
+        </a>
+
+        <a href="/members">
+            👥 Members
+        </a>
+
+        <a href="/add-member">
+            ➕ Add Member
+        </a>
+
+        <a href="/payments">
+            💰 Payments
+        </a>
+
+        <a href="/add-payment">
+            ➕ Add Payment
+        </a>
+
+        <a href="/renew-membership">
+            🔄 Renew
+        </a>
+
+        <a href="/logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="container">
+
+
+        <h1>
+            👥 All Members
+        </h1>
+
+
+        <!-- TOP ACTIONS -->
+
+        <div class="top-actions">
+
+
+            <div class="member-count">
+
+                👥 Total Members:
+                {{ members|length }}
+
+            </div>
+
+
+            <a
+                class="add-btn"
+                href="/add-member"
+            >
+                ➕ Add New Member
+            </a>
+
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔎 Search by name, phone or email..."
+                onkeyup="searchMembers()"
+            >
+
+        </div>
+
+
+        <!-- MEMBERS TABLE -->
+
+        <div class="table-container">
+
+
+            {% if members %}
+
+
+            <table id="membersTable">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Name</th>
+
+                        <th>Phone</th>
+
+                        <th>Email</th>
+
+                        <th>Plan</th>
+
+                        <th>Start Date</th>
+
+                        <th>Expiry Date</th>
+
+                        <th>Days Remaining</th>
+
+                        <th>Status</th>
+
+                        <th>Amount</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for member in members %}
+
+
+                    <tr>
+
+
+                        <!-- ID -->
+
+                        <td>
+                            {{ member[0] }}
+                        </td>
+
+
+                        <!-- NAME -->
+
+                        <td>
+
+                            <strong>
+                                {{ member[1] }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- PHONE -->
+
+                        <td>
+                            {{ member[2] }}
+                        </td>
+
+
+                        <!-- EMAIL -->
+
+                        <td>
+                            {{ member[3] }}
+                        </td>
+
+
+                        <!-- PLAN -->
+
+                        <td>
+                            {{ member[4] }}
+                        </td>
+
+
+                        <!-- START DATE -->
+
+                        <td>
+                            {{ member[5] }}
+                        </td>
+
+
+                        <!-- EXPIRY DATE -->
+
+                        <td>
+                            {{ member[6] }}
+                        </td>
+
+
+                        <!-- DAYS REMAINING -->
+
+                        <td>
+
+
+                            {% if member[9] < 0 %}
+
+
+                                <span class="days-expired">
+
+                                    🔴 Expired
+
+                                    <br>
+
+                                    {{ member[9] | abs }} days ago
+
+                                </span>
+
+
+                            {% elif member[9] == 0 %}
+
+
+                                <span class="days-expiring">
+
+                                    ⚠️ Expires Today
+
+                                </span>
+
+
+                            {% elif member[9] <= 7 %}
+
+
+                                <span class="days-expiring">
+
+                                    ⏳ {{ member[9] }} days
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="days-active">
+
+                                    ✅ {{ member[9] }} days
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+
+                            {% if member[8] == "Active" %}
+
+
+                                <span class="status-active">
+
+                                    🟢 Active
+
+                                </span>
+
+
+                            {% elif member[8] == "Expiring Soon" %}
+
+
+                                <span class="status-expiring">
+
+                                    🟡 Expiring Soon
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="status-expired">
+
+                                    🔴 Expired
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <!-- AMOUNT -->
+
+                        <td>
+
+                            <strong>
+                                ₹{{ member[7] }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- ACTIONS -->
+
+                        <td class="actions">
+
+
+                            <a
+                                class="edit-btn"
+                                href="/edit-member/{{ member[0] }}"
+                            >
+                                ✏️ Edit
+                            </a>
+
+
+                            <a
+                                class="delete-btn"
+                                href="/delete-member/{{ member[0] }}"
+                                onclick="return confirm('Are you sure you want to delete this member?');"
+                            >
+                                🗑️ Delete
+                            </a>
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+            {% else %}
+
+
+                <div class="no-members">
+
+                    👥 No members found.
+
+                    <br><br>
+
+                    <a
+                        class="add-btn"
+                        href="/add-member"
+                    >
+                        ➕ Add Your First Member
+                    </a>
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+        <!-- BACK -->
+
+        <a
+            class="back-btn"
+            href="/"
+        >
+            ← Back to Dashboard
+        </a>
+
+
+    </div>
+
+
+    <!-- SEARCH JAVASCRIPT -->
+
+    <script>
+
+        function searchMembers() {
+
+            let input = document
+                .getElementById("searchInput")
+                .value
+                .toLowerCase()
+                .trim();
+
+
+            let table = document
+                .getElementById("membersTable");
+
+
+            if (!table) {
+                return;
+            }
+
+
+            let rows = table
+                .getElementsByTagName("tbody")[0]
+                .getElementsByTagName("tr");
+
+
+            for (let i = 0; i < rows.length; i++) {
+
+
+                let name = rows[i]
+                    .cells[1]
+                    .textContent
+                    .toLowerCase();
+
+
+                let phone = rows[i]
+                    .cells[2]
+                    .textContent
+                    .toLowerCase();
+
+
+                let email = rows[i]
+                    .cells[3]
+                    .textContent
+                    .toLowerCase();
+
+
+                if (
+                    name.includes(input) ||
+                    phone.includes(input) ||
+                    email.includes(input)
+                ) {
+
+                    rows[i].style.display = "";
+
+                } else {
+
+                    rows[i].style.display = "none";
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

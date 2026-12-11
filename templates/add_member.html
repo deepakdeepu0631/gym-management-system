@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Member - Gym Management</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #222;
+            padding: 15px 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .navbar a:hover {
+            opacity: 0.75;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .title {
+            text-align: center;
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-top: 8px;
+            margin-bottom: 30px;
+        }
+
+        /* INFO BOX */
+
+        .info-box {
+            background: #f1f3f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* FORM */
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #222;
+        }
+
+        input::placeholder {
+            color: #999;
+        }
+
+        /* BUTTON */
+
+        .submit-button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 14px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            opacity: 0.85;
+        }
+
+        /* BACK BUTTON */
+
+        .back-button {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            background: #eee;
+            color: #222;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back-button:hover {
+            background: #ddd;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .container {
+                margin: 20px;
+                padding: 25px;
+            }
+
+            .navbar {
+                padding: 15px;
+                gap: 12px;
+            }
+
+            .title {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <a href="/">🏠 Dashboard</a>
+
+        <a href="/members">👥 Members</a>
+
+        <a href="/add-member">➕ Add Member</a>
+
+        <a href="/payments">💰 Payments</a>
+
+        <a href="/add-payment">➕ Add Payment</a>
+
+        <a href="/renew-membership">🔄 Renew</a>
+
+        <a href="/logout">🚪 Logout</a>
+
+    </div>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <h1 class="title">
+            ➕ Add New Member
+        </h1>
+
+        <p class="subtitle">
+            Register a new member and create their membership.
+        </p>
+
+
+        <div class="info-box">
+
+            💡 <strong>Member Registration</strong><br>
+
+            Enter the member's details, select a membership plan,
+            and the expiry date will be calculated automatically.
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form method="POST">
+
+
+            <!-- NAME -->
+
+            <label for="name">
+                Member Name
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                id="name"
+                placeholder="Enter full name"
+                autocomplete="name"
+                required
+            >
+
+
+            <!-- PHONE -->
+
+            <label for="phone">
+                Phone Number
+            </label>
+
+            <input
+                type="tel"
+                name="phone"
+                id="phone"
+                placeholder="Enter phone number"
+                inputmode="numeric"
+                autocomplete="tel"
+                required
+            >
+
+
+            <!-- EMAIL -->
+
+            <label for="email">
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="Enter email address"
+                autocomplete="email"
+                required
+            >
+
+
+            <!-- PLAN -->
+
+            <label for="plan">
+                Membership Plan
+            </label>
+
+            <select
+                name="plan"
+                id="plan"
+                required
+            >
+
+                <option value="" disabled selected>
+                    -- Select Membership Plan --
+                </option>
+
+                <option value="1 Month">
+                    1 Month
+                </option>
+
+                <option value="3 Months">
+                    3 Months
+                </option>
+
+                <option value="6 Months">
+                    6 Months
+                </option>
+
+                <option value="1 Year">
+                    1 Year
+                </option>
+
+            </select>
+
+
+            <!-- START DATE -->
+
+            <label for="start_date">
+                Start Date
+            </label>
+
+            <input
+                type="date"
+                name="start_date"
+                id="start_date"
+                required
+            >
+
+
+            <!-- EXPIRY DATE -->
+
+            <label for="expiry_date">
+                Expiry Date
+            </label>
+
+            <input
+                type="date"
+                name="expiry_date"
+                id="expiry_date"
+                required
+            >
+
+
+            <!-- AMOUNT -->
+
+            <label for="amount">
+                Membership Amount (₹)
+            </label>
+
+            <input
+                type="number"
+                name="amount"
+                id="amount"
+                placeholder="Enter membership amount"
+                min="0"
+                step="0.01"
+                required
+            >
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="submit-button"
+            >
+                ➕ Add Member
+            </button>
+
+
+        </form>
+
+
+        <a
+            href="/"
+            class="back-button"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const plan =
+            document.getElementById("plan");
+
+        const startDate =
+            document.getElementById("start_date");
+
+        const expiryDate =
+            document.getElementById("expiry_date");
+
+
+        /*
+         * Get today's date
+         */
+
+        const today =
+            new Date();
+
+        const todayYear =
+            today.getFullYear();
+
+        const todayMonth =
+            String(
+                today.getMonth() + 1
+            ).padStart(2, "0");
+
+        const todayDay =
+            String(
+                today.getDate()
+            ).padStart(2, "0");
+
+
+        const todayString =
+            `${todayYear}-${todayMonth}-${todayDay}`;
+
+
+        /*
+         * Automatically set today's date
+         * as the membership start date
+         */
+
+        startDate.value =
+            todayString;
+
+
+        /*
+         * Do not allow a start date
+         * before today
+         */
+
+        startDate.min =
+            todayString;
+
+
+        /*
+         * Calculate expiry date
+         * based on membership plan
+         */
+
+        function calculateExpiry() {
+
+            if (!startDate.value || !plan.value) {
+                return;
+            }
+
+
+            const start =
+                new Date(
+                    startDate.value + "T00:00:00"
+                );
+
+
+            if (plan.value === "1 Month") {
+
+                start.setMonth(
+                    start.getMonth() + 1
+                );
+
+            }
+
+            else if (plan.value === "3 Months") {
+
+                start.setMonth(
+                    start.getMonth() + 3
+                );
+
+            }
+
+            else if (plan.value === "6 Months") {
+
+                start.setMonth(
+                    start.getMonth() + 6
+                );
+
+            }
+
+            else if (plan.value === "1 Year") {
+
+                start.setFullYear(
+                    start.getFullYear() + 1
+                );
+
+            }
+
+
+            const year =
+                start.getFullYear();
+
+            const month =
+                String(
+                    start.getMonth() + 1
+                ).padStart(2, "0");
+
+            const day =
+                String(
+                    start.getDate()
+                ).padStart(2, "0");
+
+
+            expiryDate.value =
+                `${year}-${month}-${day}`;
+
+
+            /*
+             * Expiry must be after start date
+             */
+
+            expiryDate.min =
+                startDate.value;
+
+        }
+
+
+        /*
+         * Recalculate when plan changes
+         */
+
+        plan.addEventListener(
+            "change",
+            calculateExpiry
+        );
+
+
+        /*
+         * Recalculate when start date changes
+         */
+
+        startDate.addEventListener(
+            "change",
+            calculateExpiry
+        );
+
+    </script>
+
+
+</body>
+
+</html>

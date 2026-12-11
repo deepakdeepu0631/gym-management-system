@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Renew Membership - Gym Management</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            color: #222;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #222;
+            padding: 15px 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .navbar a:hover {
+            opacity: 0.75;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        /* FORM */
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #222;
+        }
+
+        /* INFO BOX */
+
+        .info-box {
+            background: #f1f3f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* BUTTON */
+
+        .renew-button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 14px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .renew-button:hover {
+            opacity: 0.85;
+        }
+
+        /* BACK BUTTON */
+
+        .back-button {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            background: #eee;
+            color: #222;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back-button:hover {
+            background: #ddd;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .container {
+                margin: 20px;
+                padding: 25px;
+            }
+
+            .navbar {
+                padding: 15px;
+                gap: 12px;
+            }
+
+            .page-title {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <a href="/">🏠 Dashboard</a>
+
+        <a href="/members">👥 Members</a>
+
+        <a href="/add-member">➕ Add Member</a>
+
+        <a href="/payments">💰 Payments</a>
+
+        <a href="/add-payment">➕ Add Payment</a>
+
+        <a href="/renew-membership">🔄 Renew</a>
+
+        <a href="/logout">🚪 Logout</a>
+
+    </div>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <h1 class="page-title">
+            🔄 Renew Membership
+        </h1>
+
+        <p class="subtitle">
+            Extend a member's gym membership and record the payment.
+        </p>
+
+
+        <div class="info-box">
+
+            💡 <strong>Renewal Information</strong><br><br>
+
+            Select a member, choose the new expiry date,
+            enter the renewal amount, and confirm the payment date.
+
+        </div>
+
+
+        <!-- RENEWAL FORM -->
+
+        <form method="POST">
+
+
+            <!-- MEMBER -->
+
+            <label for="member_id">
+                Select Member
+            </label>
+
+            <select
+                name="member_id"
+                id="member_id"
+                required
+            >
+
+                <option value="" disabled
+                    {% if not selected_member_id %}
+                    selected
+                    {% endif %}
+                >
+                    -- Select Member --
+                </option>
+
+                {% for member in members %}
+
+                <option
+                    value="{{ member[0] }}"
+                    {% if selected_member_id and selected_member_id|string == member[0]|string %}
+                    selected
+                    {% endif %}
+                >
+
+                    {{ member[1] }} — Current Expiry: {{ member[2] }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <!-- NEW EXPIRY DATE -->
+
+            <label for="expiry_date">
+                New Expiry Date
+            </label>
+
+            <input
+                type="date"
+                name="expiry_date"
+                id="expiry_date"
+                required
+            >
+
+
+            <!-- AMOUNT -->
+
+            <label for="amount">
+                Renewal Amount (₹)
+            </label>
+
+            <input
+                type="number"
+                name="amount"
+                id="amount"
+                placeholder="Enter renewal amount"
+                min="0"
+                step="0.01"
+                required
+            >
+
+
+            <!-- PAYMENT DATE -->
+
+            <label for="payment_date">
+                Payment Date
+            </label>
+
+            <input
+                type="date"
+                name="payment_date"
+                id="payment_date"
+                required
+            >
+
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+                class="renew-button"
+            >
+                🔄 Renew Membership
+            </button>
+
+
+        </form>
+
+
+        <a
+            href="/members"
+            class="back-button"
+        >
+            ← Back to Members
+        </a>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /*
+         * Set today's date automatically
+         */
+
+        const today = new Date();
+
+        const year = today.getFullYear();
+
+        const month = String(
+            today.getMonth() + 1
+        ).padStart(2, "0");
+
+        const day = String(
+            today.getDate()
+        ).padStart(2, "0");
+
+        const todayString =
+            `${year}-${month}-${day}`;
+
+
+        document.getElementById(
+            "payment_date"
+        ).value = todayString;
+
+
+        /*
+         * Default expiry date:
+         * 1 month from today
+         */
+
+        const expiryDate = new Date();
+
+        expiryDate.setMonth(
+            expiryDate.getMonth() + 1
+        );
+
+
+        const expiryYear =
+            expiryDate.getFullYear();
+
+        const expiryMonth =
+            String(
+                expiryDate.getMonth() + 1
+            ).padStart(2, "0");
+
+        const expiryDay =
+            String(
+                expiryDate.getDate()
+            ).padStart(2, "0");
+
+
+        document.getElementById(
+            "expiry_date"
+        ).value =
+            `${expiryYear}-${expiryMonth}-${expiryDay}`;
+
+
+        /*
+         * Prevent selecting an expiry date
+         * earlier than today
+         */
+
+        document.getElementById(
+            "expiry_date"
+        ).min = todayString;
+
+
+    </script>
+
+
+</body>
+
+</html>
