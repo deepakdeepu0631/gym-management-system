@@ -75,3 +75,6 @@ This project was developed to practise Python programming, Flask web development
 ### Members
 
 ![Gym Members Page](screenshots/members.png)
+### Payments
+
+![Gym Payments Page](screenshots/payments.png)
