@@ -72,3 +72,6 @@ This project was developed to practise Python programming, Flask web development
 ### Dashboard
 
 ![Gym Management Dashboard](screenshots/dashboard.png)
+### Members
+
+![Gym Members Page](screenshots/members.png)
