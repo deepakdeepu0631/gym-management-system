@@ -20,9 +20,9 @@ app.secret_key = os.getenv("FLASK_SECRET_KEY")
 app.config["MAIL_SERVER"] = "smtp.gmail.com"
 app.config["MAIL_PORT"] = 587
 app.config["MAIL_USE_TLS"] = True
-app.config["MAIL_USERNAME"] = os.getenv("GMAIL_ADDRESS")
-app.config["MAIL_PASSWORD"] = os.getenv("GMAIL_APP_PASSWORD")
-app.config["MAIL_DEFAULT_SENDER"] = os.getenv("GMAIL_ADDRESS")
+app.config["MAIL_USERNAME"] = app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME")
+app.config["MAIL_PASSWORD"] = app.config["MAIL_PASSWORD"] = os.getenv("MAIL_PASSWORD")
+app.config["MAIL_DEFAULT_SENDER"] = app.config["MAIL_DEFAULT_SENDER"] = os.getenv("MAIL_USERNAME")
 
 mail = Mail(app)
 
@@ -251,7 +251,10 @@ def login():
         username = request.form["username"]
         password = request.form["password"]
 
-        if username == "admin" and password == "admin123":
+        if (
+    username == os.getenv("ADMIN_USERNAME")
+    and password == os.getenv("ADMIN_PASSWORD")
+):
 
             session["logged_in"] = True
 
@@ -1046,12 +1049,17 @@ Gym Management
 
         mail.send(message)
 
-        return redirect(
-            f"/receipt/{payment_id}"
-        )
+        return f"""
+        <h2>✅ Email sent successfully!</h2>
+
+        <p>Your receipt has been sent to {member_email}.</p>
+
+        <a href="/receipt/{payment_id}">
+            Back to Receipt
+        </a>
+        """
 
     except Exception as error:
-
         return f"""
         <h2>Email could not be sent.</h2>
 
