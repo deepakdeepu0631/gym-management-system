@@ -67,3 +67,8 @@ A web-based Gym Management System built using Python and Flask to manage gym mem
 ## Project Purpose
 
 This project was developed to practise Python programming, Flask web development, database management, authentication, and email integration.
+## Screenshots
+
+### Dashboard
+
+![Gym Management Dashboard](screenshots/dashboard.png)
